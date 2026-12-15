@@ -1,0 +1,38 @@
+name: Markdown check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v24
+        with:
+          globs: |
+            **/*.md
+            !06-collaboration-challenge/contributors/**
+
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress "**/*.md" ".github/**/*.md"
+          fail: true
+
+      - name: Validate contributor files
+        run: python3 instructor/build_contributors.py --check
+
+      - name: Report external links (never blocks)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude "INSTRUCTOR-USERNAME|YOUR-USERNAME" "**/*.md"
+          fail: false
