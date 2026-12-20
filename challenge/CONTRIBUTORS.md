@@ -15,6 +15,5 @@ Example entry:
 <!-- contributors:start -->
 
 | Name | Year | Domain | GitHub |
-|Jeevan George|4th year|CSE|@jeevanjoseph03|
 
 <!-- contributors:end -->
