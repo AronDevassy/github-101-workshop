@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent / "06-collaboration-challenge"
+BASE = Path(__file__).resolve().parent.parent / "challenge"
 FIELDS = ("Name", "Year", "Domain", "GitHub")
 START, END = "<!-- contributors:start -->", "<!-- contributors:end -->"
 USERNAME = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")

@@ -20,7 +20,7 @@ jobs:
         with:
           globs: |
             **/*.md
-            !06-collaboration-challenge/contributors/**
+            !challenge/contributors/**
 
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
