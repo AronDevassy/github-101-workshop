@@ -57,4 +57,3 @@ Git does **not** accept your GitHub account password when pushing:
 - **SSH keys:** Follow [GitHub's SSH guide](https://docs.github.com/en/get-started/using-github/connecting-to-github) (upload only the `.pub` file).
 
 > **Safety reminder:** Never share or commit passwords, access tokens, API keys, or private SSH keys. On a lab/shared computer, use `git config` without `--global`, sign out of the browser, and remove your saved credentials when done.
-

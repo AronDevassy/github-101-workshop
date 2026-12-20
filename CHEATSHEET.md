@@ -79,4 +79,3 @@ Keep this page bookmarked after the workshop.
 - [Pro Git Book (free)](https://git-scm.com/book/en/v2) — deep reference
 - [GitHub Docs](https://docs.github.com/) — official documentation
 - [GitHub Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) — formatting READMEs
-

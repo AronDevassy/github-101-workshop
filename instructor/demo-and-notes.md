@@ -132,4 +132,3 @@ Show the `<<<<<<<`, `=======`, `>>>>>>>` markers in VS Code. Emphasize: *"Git di
   - "What is the difference between a fork and a clone?"
   - "Who resolves a merge conflict?"
 - **Takeaway:** "One clean project with a clear README beats 20 empty repositories."
-

@@ -116,4 +116,3 @@ git revert COMMIT-ID
 - [ ] `about-me.md` is visible on GitHub.
 - [ ] `git pull` brought down the edit you made in the browser.
 - [ ] You can explain the difference between `git add`, `git commit`, and `git push`.
-

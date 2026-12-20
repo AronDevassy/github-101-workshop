@@ -141,4 +141,3 @@ Stuck mid-merge? Run `git merge --abort` to safely cancel.
 - [ ] You created a branch, pushed it, and merged a pull request.
 - [ ] You pulled the merged changes back to local `main`.
 - [ ] You know what `<<<<<<<`, `=======`, and `>>>>>>>` mean.
-

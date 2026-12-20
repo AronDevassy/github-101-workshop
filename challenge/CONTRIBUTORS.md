@@ -16,4 +16,3 @@ Example entry:
 | Name | Year | Domain | GitHub |
 |---|---|---|---|
 <!-- contributors:end -->
-

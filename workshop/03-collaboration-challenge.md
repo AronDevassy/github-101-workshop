@@ -15,6 +15,7 @@ flowchart LR
 ```
 
 **Two golden rules:**
+
 1. Clone **your fork** (not the instructor's repo directly).
 2. Add **exactly one new file**: `challenge/contributors/YOUR-USERNAME.md`. Do **not** edit `CONTRIBUTORS.md`.
 
@@ -100,4 +101,3 @@ Write a short description and click **Create pull request**.
 ## If changes are requested
 
 Edit the **same file** on the **same branch**, commit, and push. Your pull request updates automatically — do not open a new PR.
-
