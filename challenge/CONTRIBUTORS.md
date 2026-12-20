@@ -13,7 +13,7 @@ Example entry:
 ## Our contributors
 
 <!-- contributors:start -->
-
 | Name | Year | Domain | GitHub |
-
+|---|---|---|---|
+| Jeevan Joseph | 4th Year | CSE | [@jeevanjoseph03](https://github.com/jeevanjoseph03) |
 <!-- contributors:end -->
