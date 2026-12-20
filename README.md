@@ -25,8 +25,6 @@ A simple, practical Git and GitHub workshop for engineering students. No prior e
 | 1:20 – 1:50 | 30 min | Fork repo → branch (`your-name`) → edit file → PR → live merge | [Step 4: Collaboration Challenge](workshop/03-collaboration-challenge.md) |
 | 1:50 – 2:00 | 10 min | Recap, next steps & Q&A | [Cheat Sheet](CHEATSHEET.md) |
 
-Teaching this session? Start with the [Instructor Guide](instructor/README.md).
-
 ## Quick navigation
 
 - [Step 1: Setup](workshop/00-setup.md)

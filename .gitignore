@@ -19,3 +19,6 @@ id_ed25519
 __pycache__/
 node_modules/
 *.log
+
+# Instructor-only files (keep local)
+instructor/
