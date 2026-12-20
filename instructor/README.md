@@ -8,44 +8,37 @@ Everything you need to prepare, run, and wrap up the **120-minute** GitHub 101 w
 
 ## 120-minute agenda
 
-Installation and GitHub account creation are **pre-work** ([`workshop/00-setup.md`](../workshop/00-setup.md)). Without that, this schedule will not fit.
-
-| Time | Min | Segment | Focus |
+| Time | Min | Segment | Guide |
 |---|---|---|---|
-| 0:00 – 0:10 | 10 | Welcome & setup check | Icebreaker, goals, verify `git --version` |
-| 0:10 – 0:25 | 15 | Git vs GitHub | Mental model, snapshots, 3 local areas |
-| 0:25 – 0:55 | 30 | First repo & push | Create repo, clone, add, commit, push, pull |
-| 0:55 – 1:00 | 5 | Break & unblock | Fix sign-in / Git install issues 1-on-1 |
-| 1:00 – 1:25 | 25 | Branches, PRs & conflict | Feature branch, PR, merge, conflict demo |
-| 1:25 – 1:50 | 25 | Collaboration challenge | Fork → branch → add 1 file → PR → live review |
-| 1:50 – 2:00 | 10 | Beyond basics, recap & Q&A | Issues/Pages/Actions, portfolio tip, Q&A |
-
-**Running late?** Protect the **first push** and the **collaboration PR**. Shorten the conflict demo to walkthrough-only if needed.
+| 0:00 – 0:15 | 15 | Welcome & Setup walkthrough | [Step 1: Setup](../workshop/00-setup.md) |
+| 0:15 – 0:45 | 30 | Git vs GitHub, terminologies & core commands | [Step 2: Git Basics](../workshop/01-git-basics.md) |
+| 0:45 – 1:15 | 30 | Special repo (`YOUR-USERNAME` Profile README) + Markdown syntax | [Step 3: Profile README](../workshop/02-profile-readme.md) |
+| 1:15 – 1:20 | 5 | Break & unblock sign-in issues | — |
+| 1:20 – 1:50 | 30 | Fork → branch (`your-name`) → edit file → PR → live merge | [Step 4: Collaboration Challenge](../workshop/03-collaboration-challenge.md) |
+| 1:50 – 2:00 | 10 | Recap, next steps & Q&A | [Cheat Sheet](../CHEATSHEET.md) |
 
 ---
 
 ## Pre-workshop checklist
 
-- [ ] Publish this repository as **Public** and replace `INSTRUCTOR-USERNAME` if you want a live URL.
-- [ ] Message students 2–3 days ahead to complete [Setup](../workshop/00-setup.md).
-- [ ] Protect `main` (require pull requests before merging); do **not** add students as collaborators.
-- [ ] Test `github.com` and `git push` on the classroom network (keep a mobile hotspot as backup).
-- [ ] Have Python 3 installed locally if you plan to rebuild `CONTRIBUTORS.md`.
-- [ ] Enlarge terminal font size and hide notifications/email before projecting.
-- [ ] Keep [Option B (browser-only)](../workshop/03-collaboration-challenge.md#option-b-browser-only-backup-if-git-isnt-working) ready as a backup.
+- [ ] Publish this repository as **Public** and ensure forking is enabled.
+- [ ] Message students 2–3 days ahead to complete [Setup](../workshop/00-setup.md) (so 0:00–0:15 stays a quick verification).
+- [ ] Protect `main` under **Settings → Branches** (require pull requests before merging); do **not** add students as collaborators.
+- [ ] Test your own Git/GitHub login and keep browser zoom at **125%** and terminal/VS Code at **140–150%**.
+- [ ] Have Python 3 installed locally to rebuild `challenge/CONTRIBUTORS.md`.
+- [ ] Keep [browser-only backup](../workshop/03-collaboration-challenge.md#backup-browser-only-route-if-git-fails-locally) ready for anyone with local Git issues.
 
 ---
 
-## Reviewing student pull requests
-
-Before approving a CI workflow run for a first-time contributor, check **Files changed** first.
+## Reviewing & merging student pull requests
 
 Confirm each PR has:
 
 1. **Exactly one new file:** `challenge/contributors/USERNAME.md`.
-2. File name matches the author's GitHub username.
-3. No phone numbers, emails, roll numbers, or secrets.
-4. Base branch is `main`.
+2. A branch named after the student (e.g., `rahul-sharma`).
+3. File name matches the author's GitHub username.
+4. No phone numbers, personal emails, roll numbers, or secrets.
+5. Base branch is `main`.
 
 | Common issue | Quick review comment |
 |---|---|
@@ -53,7 +46,7 @@ Confirm each PR has:
 | Wrong file name | "Please rename your file to match your exact GitHub username and push to the same branch." |
 | Private info / secret | Do **not** merge. Ask them to remove it (and revoke/rotate any secret immediately). |
 
-Tip: Leave one live **Request changes** comment so students see how a PR updates automatically.
+Tip: Leave one live **Request changes** comment so students see how pushing a fix updates the same PR automatically.
 
 ---
 
@@ -64,14 +57,13 @@ After merging student PRs, run from the repository root:
 ```bash
 git switch main
 git pull
-git switch -c chore/update-contributors
 python3 instructor/build_contributors.py
 git add challenge/CONTRIBUTORS.md
 git commit -m "Update contributors table"
-git push -u origin chore/update-contributors
+git push
 ```
 
-*(On Windows, use `py` instead of `python3`.)*
+*(On Windows, use `py` or `python` instead of `python3`.)*
 
 ---
 

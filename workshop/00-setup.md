@@ -1,6 +1,6 @@
-# Pre-work: Setup Before the Workshop
+# Step 1 — Setup
 
-[Home](../README.md) · Next: [Part 1 — Git basics](01-git-basics.md)
+[Home](../README.md) · Next: [Step 2 — Git Basics & Commands](01-git-basics.md)
 
 Complete this **before** the session so we can spend our full 2 hours hands-on.
 

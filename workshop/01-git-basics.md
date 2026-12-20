@@ -1,18 +1,12 @@
-# Part 1 — Git Basics & Your First Push
+# Step 2 — Git vs GitHub, Terminologies & Commands
 
-[Home](../README.md) · Pre-work: [Setup](00-setup.md) · Next: [Branches & Pull Requests](02-branches-and-prs.md)
+[Home](../README.md) · Previous: [Setup](00-setup.md) · Next: [Profile README Repository](02-profile-readme.md)
 
-**Time:** 0:10 – 0:55 (45 minutes)
-
-## Goals
-
-- Explain what version control does and the difference between **Git** and **GitHub**.
-- Understand the 3 local areas: working directory, staging area, local repository.
-- Create a repository on GitHub, clone it, make a commit, push it, and pull a change.
+**Time:** 0:15 – 0:45 (30 minutes)
 
 ---
 
-## Git vs GitHub
+## 1. Git vs GitHub
 
 | | Git | GitHub |
 |---|---|---|
@@ -23,14 +17,14 @@
 
 **Analogy:** Git is the **camera** that takes snapshots. GitHub is the **shared album** where your team views and discusses them.
 
-## The core workflow
+## 2. How Git Works (The 3 Areas)
 
-Think of a **packing box**:
+Think of shipping a package:
 
 - **Working directory** — your desk (files you are editing right now).
-- **Staging area** — the packing box (changes chosen for the next commit).
-- **Local repository** — the sealed, labelled box (a commit snapshot).
-- **Remote (GitHub)** — the shared shelf online.
+- **Staging area** — the packing box (changes picked with `git add`).
+- **Local repository** — the sealed, labelled box (a snapshot saved with `git commit`).
+- **Remote (GitHub)** — the shared shelf online (`git push` / `git pull`).
 
 ```mermaid
 flowchart LR
@@ -40,79 +34,44 @@ flowchart LR
     R -- git pull --> W
 ```
 
----
+## 3. Essential GitHub Terminologies
 
-## Hands-on: Your first repository
+| Term | Simple meaning |
+|---|---|
+| **Repository (Repo)** | A project folder plus its complete change history |
+| **Commit** | A saved snapshot of your changes with a short message |
+| **Branch** | A separate line of work so you don't break `main` |
+| **Merge** | Combining changes from one branch into another |
+| **Remote** | The online copy of your repo hosted on GitHub (`origin`) |
+| **Clone** | Downloading a repository from GitHub to your laptop |
+| **Fork** | Making your own copy of someone else's repo **on GitHub** |
+| **Pull Request (PR)** | A request asking a maintainer to review and merge your branch |
+| **README** | The front-page Markdown file (`README.md`) that introduces a repo |
 
-### Step 1 — Create the repository on GitHub
+> **Clone vs Fork:** A **fork** lives on GitHub under your account. A **clone** lives on your computer.
 
-1. Click **+ → New repository** on GitHub.
-2. Name it `github-101-practice`.
-3. Select **Public**.
-4. Check **Add a README file**.
-5. Click **Create repository**.
+## 4. Commands You Will Use Today
 
-### Step 2 — Clone it to your laptop
-
-Replace `YOUR-USERNAME` with your GitHub username:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/github-101-practice.git
-cd github-101-practice
-git status
-```
-
-### Step 3 — Create a file and make your first commit
-
-Open the folder in VS Code (`code .`), create a file named `about-me.md`, add two lines about yourself, and save it:
-
-```markdown
-# About me
-I am an engineering student learning Git and GitHub.
-```
-
-Now stage and commit it:
-
-```bash
-git status
-git add about-me.md
-git status
-git commit -m "Add about-me page"
-git log --oneline
-```
-
-Notice how `about-me.md` moves from **untracked** → **Changes to be committed** → recorded in `git log`.
-
-### Step 4 — Push to GitHub
-
-```bash
-git push
-```
-
-Refresh your repository page on GitHub. Your `about-me.md` file and commit message should now appear!
-
-### Step 5 — Pull a change from GitHub
-
-1. On GitHub, click `README.md`, click the **pencil icon** (Edit), add one sentence, and click **Commit changes**.
-2. Back in your terminal, pull that change down:
-
-```bash
-git pull
-```
-
-### Optional: Undo safely
-
-If you ever want to undo a commit that has already been pushed, **revert** it (this creates a new commit that reverses the change without rewriting history):
-
-```bash
-git log --oneline
-git revert COMMIT-ID
-```
+| Command | What it does |
+|---|---|
+| `git --version` | Check if Git is installed |
+| `git config --global user.name "YOUR-NAME"` | Set your commit name |
+| `git config --global user.email "YOUR-EMAIL"` | Set your commit email |
+| `git clone <url>` | Download a repository to your laptop |
+| `git status` | Check which files are modified, staged, or untracked |
+| `git add <file>` | Stage a file for the next commit |
+| `git commit -m "Message"` | Save a snapshot locally with a message |
+| `git push` | Upload your local commits to GitHub |
+| `git pull` | Download and apply new commits from GitHub |
+| `git switch -c <branch-name>` | Create a new branch and switch to it |
+| `git branch` | List your branches (`*` marks the current one) |
+| `git push -u origin <branch-name>` | Push a new branch to GitHub for the first time |
+| `git log --oneline` | View a short list of past commits |
 
 ---
 
-## Quick check
+## Quick Check
 
-- [ ] `about-me.md` is visible on GitHub.
-- [ ] `git pull` brought down the edit you made in the browser.
-- [ ] You can explain the difference between `git add`, `git commit`, and `git push`.
+- [ ] Can you explain **Git vs GitHub** in one sentence?
+- [ ] Can you explain the difference between **fork** and **clone**?
+- [ ] Do you know what `git add`, `git commit`, and `git push` do?

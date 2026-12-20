@@ -2,31 +2,15 @@
 
 [Instructor guide](README.md) · [Student home](../README.md)
 
-Combined, time-ordered script for the **120-minute** session. Replace `INSTRUCTOR-USERNAME`, `YOUR-NAME`, `YOUR-EMAIL`, and `COMMIT-ID`.
+Combined, time-ordered script for the **120-minute** session. Replace `INSTRUCTOR-USERNAME`, `YOUR-NAME`, `YOUR-EMAIL`, and `YOUR-USERNAME`.
 
 ---
 
-## 0:00 – 0:10 · Welcome & Setup Check (10 min)
+## 0:00 – 0:15 · Welcome & Setup (15 min)
 
-- **Say:** "Who has a file called `final_v2` or `final_REALLY_final`? Today we replace that with what real engineering teams use every day."
-- **Goal:** By the end of 2 hours, everyone will have pushed their own repo, merged a PR, and submitted a PR to a shared repo.
-- **Quick check:** Ask everyone to run `git --version` and pair students who hit issues with neighbors who are ready.
-
----
-
-## 0:10 – 0:25 · Git vs GitHub & Mental Model (15 min)
-
-- **Say:** "Git is the **camera** that takes snapshots on your laptop. GitHub is the **shared album** online."
-- **3 areas analogy:** Desk (working directory) → Packing box (staging area) → Sealed, labelled box (commit).
-- **Quick check questions:**
-  - "Can I commit with no internet?" *(Yes — commits are local.)*
-  - "When I commit, can my teammate see it?" *(Not until I push.)*
-
----
-
-## 0:25 – 0:55 · First Repository & Push (30 min)
-
-### Demo 1: Configure Git
+- **Say:** "Who has a file called `final_v2` or `final_REALLY_final`? Today we replace that with Git and GitHub."
+- **Goal:** By the end of 2 hours, everyone will have built their own GitHub Profile README and submitted a real Pull Request to this workshop repository.
+- Walk quickly through [Setup](../workshop/00-setup.md): verify Git, VS Code, GitHub account, and configure Git:
 
 ```bash
 git --version
@@ -36,99 +20,96 @@ git config --global init.defaultBranch main
 git config --list
 ```
 
-### Demo 2: Create a repo on GitHub
+- **Chat check:** "Type `1` if you see your name and email in `git config --list`."
 
-Create a **Public** repo with **Add a README file** checked. *(Students name theirs `github-101-practice`.)*
+---
 
-### Demo 3: Clone, commit, push, pull
+## 0:15 – 0:45 · Git vs GitHub, Terminologies & Commands (30 min)
+
+Show [Step 2](../workshop/01-git-basics.md).
+
+- **Git vs GitHub:** "Git is the **camera** on your laptop. GitHub is the **shared album** online."
+- **3 areas analogy:** Desk (working directory) → Packing box (staging area) → Sealed box (commit) → Shared shelf (GitHub).
+- **Walk through terminologies:** Repo, Commit, Branch, Merge, Remote, Clone, Fork, Pull Request, README.
+  - Highlight **Fork vs Clone:** "Fork lives on GitHub under your account. Clone lives on your laptop."
+- **Walk through the commands table** so students recognize what they are about to type (`clone`, `status`, `add`, `commit`, `push`, `pull`, `switch -c`, `branch`).
+- **Quick chat check:** "If I commit while offline, does it work?" *(Yes!)* "Can my teammate see it yet?" *(No, not until I push!)*
+
+---
+
+## 0:45 – 1:15 · Special Repository: Profile README (30 min)
+
+Show [Step 3](../workshop/02-profile-readme.md).
+
+- **Say:** "GitHub has a secret: if you create a public repo with the **exact same name as your GitHub username**, its `README.md` becomes your profile homepage."
+- **Demo live:**
+  1. **+ → New repository** → name it `YOUR-USERNAME` → **Public** → check **Add a README file** → **Create repository**.
+  2. Clone it locally, open in VS Code (`code .`).
+  3. Show basic Markdown syntax (`#`, `##`, `**bold**`, `- lists`, `[links](url)`).
+  4. Paste the starter template, customize it, and **save**.
+  5. Stage, commit, and push:
 
 ```bash
-git clone https://github.com/INSTRUCTOR-USERNAME/github-101-practice.git
-cd github-101-practice
 git status
-echo "# About me" > about-me.md
-git status
-git add about-me.md
-git status
-git commit -m "Add about-me page"
-git log --oneline
+git add README.md
+git commit -m "Add profile README"
 git push
 ```
 
-- Pause after each `git status` and ask: "What changed?"
-- Refresh GitHub to show `about-me.md`.
-- Edit `README.md` directly in the browser, commit, then run `git pull` to show syncing back down.
+- Refresh `https://github.com/YOUR-USERNAME` to show the live profile README!
+- **Chat check:** "Paste your GitHub profile link in the chat once your README is live!"
 
 ---
 
-## 0:55 – 1:00 · Break (5 min)
+## 1:15 – 1:20 · Break (5 min)
 
-Walk the room and unblock any Git sign-in (`403` / browser auth) issues before moving on.
+Unblock any Git sign-in (`403` / Credential Manager) issues before the final challenge.
 
 ---
 
-## 1:00 – 1:25 · Branches, Pull Requests & Conflicts (25 min)
+## 1:20 – 1:50 · Fork, Branch, Pull Request & Merge (30 min)
 
-- **Say:** "A branch is a safe space to experiment without breaking `main`. A pull request is a conversation: *here is my change, please review it.*"
+Show [Step 4](../workshop/03-collaboration-challenge.md).
 
-### Demo 4: Branch and PR
+- **Analogy:** "You can't write inside the library's book, so you **fork** it, create a branch with your own name, edit your file, and hand it back as a Pull Request."
+- **Repeat the two rules:** Clone **your fork**. Add **one file** at `challenge/contributors/YOUR-USERNAME.md`.
+- **Guide students through:**
+  1. Click **Fork** on the workshop repo.
+  2. Clone **their fork**:
 
 ```bash
-git switch -c feature/skills
-echo "# Skills" > skills.md
-git add skills.md
-git commit -m "Add skills file"
-git push -u origin feature/skills
+git clone https://github.com/YOUR-USERNAME/github-101-workshop.git
+cd github-101-workshop
+git remote -v
 ```
 
-On GitHub: **Compare & pull request** → review **Files changed** → **Merge pull request**. Then:
+  3. Create a branch with **their own name**:
 
 ```bash
-git switch main
-git pull
-git branch -d feature/skills
+git switch -c YOUR-NAME
 ```
 
-### Demo 5: Merge conflict (throwaway folder outside any repo)
+  4. Create `challenge/contributors/YOUR-USERNAME.md`, fill in the template, save.
+  5. Stage, commit, push:
 
 ```bash
-mkdir conflict-demo
-cd conflict-demo
-git init
-echo "Event date: TBA" > README.md
-git add README.md
-git commit -m "Add date placeholder"
-git switch -c feature/date-a
-echo "Event date: 10 March" > README.md
-git commit -am "Set date to 10 March"
-git switch main
-git switch -c feature/date-b
-echo "Event date: 12 March" > README.md
-git commit -am "Set date to 12 March"
-git switch main
-git merge feature/date-a
-git merge feature/date-b
+git status
+git add challenge/contributors/YOUR-USERNAME.md
+git commit -m "Add YOUR-USERNAME to contributors"
+git push -u origin YOUR-NAME
 ```
 
-Show the `<<<<<<<`, `=======`, `>>>>>>>` markers in VS Code. Emphasize: *"Git didn't break — it's asking humans to decide."* Remove markers, `git add README.md`, `git commit`.
+  6. Click **Compare & pull request** on their fork and submit the PR.
+- If a student's local Git fails, point them to the **browser-only backup**.
+- **Merge PRs live on screen!** Open the **Pull requests** tab, show **Files changed**, leave one friendly **Request changes** example, and merge clean PRs live.
 
 ---
 
-## 1:25 – 1:50 · Collaboration Challenge (25 min)
+## 1:50 – 2:00 · Recap & Q&A (10 min)
 
-- **Say:** "You cannot write to my repository, so you **fork** it, make a branch, and send a Pull Request."
-- **Analogy:** Photocopying a page from a library book to suggest an edit.
-- **Repeat the two rules:** Clone **your fork**. Add **one file** inside `challenge/contributors/`.
-- Have a volunteer or run [Part 3](../workshop/03-collaboration-challenge.md) live, then project the **Pull requests** tab and merge several PRs live.
-- If someone hits a local Git issue, direct them to **Option B (browser only)**.
-
----
-
-## 1:50 – 2:00 · Wrap-up & Q&A (10 min)
-
-- Briefly mention what's next from [CHEATSHEET.md](../CHEATSHEET.md): Profile README, Issues, GitHub Pages, Actions, Projects.
+- Mention [CHEATSHEET.md](../CHEATSHEET.md) for commands, error fixes, and next topics (Issues, Pages, Actions).
 - **Recap questions:**
   - "What does `git add` do?"
-  - "What is the difference between a fork and a clone?"
-  - "Who resolves a merge conflict?"
-- **Takeaway:** "One clean project with a clear README beats 20 empty repositories."
+  - "How is a fork different from a clone?"
+  - "Why do we create a branch instead of working on `main`?"
+- **Takeaway:** "A clean profile README and 1–2 well-documented projects beat 20 empty repositories."

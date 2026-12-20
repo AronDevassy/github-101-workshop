@@ -1,25 +1,28 @@
-# Part 3 — Collaboration Challenge
+# Part 3 — Collaboration Challenge (Fork → Branch → PR)
 
-[Home](../README.md) · Previous: [Branches & PRs](02-branches-and-prs.md) · [Contributors list](../challenge/CONTRIBUTORS.md)
+[Home](../README.md) · Previous: [Special Profile Repo](02-profile-repo.md) · [Contributors list](../challenge/CONTRIBUTORS.md)
 
-**Time:** 1:25 – 1:50 (25 minutes)
+**Time:** 1:15 – 1:45 (30 minutes)
 
-Now contribute to a shared repository you do **not** own using the standard open-source workflow: **Fork → Branch → Commit → Push → Pull Request**.
+Now contribute to **this workshop repository** using the real open-source workflow:
+
+**Fork → Clone → Create a branch with your name → Edit the mentioned file → Push → Open a Pull Request → Instructor merges it**
 
 ```mermaid
 flowchart LR
-    U[(Instructor repo)] -- Fork --> F[(Your fork)]
+    U[(Workshop repo)] -- Fork --> F[(Your fork)]
     F -- Clone --> L[Your laptop]
-    L -- Push --> F
+    L -- Branch + Edit + Push --> F
     F -- Pull Request --> U
+    U -- Merge --> M[(main)]
 ```
 
 **Two golden rules:**
 
-1. Clone **your fork** (not the instructor's repo directly).
-2. Add **exactly one new file**: `challenge/contributors/YOUR-USERNAME.md`. Do **not** edit `CONTRIBUTORS.md`.
+1. **Clone your fork** (not the instructor's repo directly).
+2. Add **exactly one file**: `challenge/contributors/YOUR-USERNAME.md`. Do **not** edit `CONTRIBUTORS.md`.
 
-> Replace `YOUR-USERNAME` and `INSTRUCTOR-USERNAME` everywhere below.
+> Replace `YOUR-USERNAME`, `YOUR-NAME`, and `INSTRUCTOR-USERNAME` everywhere below. Use lowercase letters and hyphens for your branch name (e.g., `rahul-sharma`).
 
 ---
 
@@ -40,7 +43,7 @@ Copy this block into `challenge/contributors/YOUR-USERNAME.md` and replace the v
 
 ## Option A: Command line (recommended)
 
-### 1. Fork
+### 1. Fork the workshop repo
 
 Open `https://github.com/INSTRUCTOR-USERNAME/github-101-workshop` and click **Fork → Create fork**.
 
@@ -54,50 +57,52 @@ cd github-101-workshop
 git remote -v
 ```
 
-Verify that `origin` points to **your** GitHub username.
+Confirm that `origin` shows **your** GitHub username.
 
-### 3. Create a branch
+### 3. Create a branch with your own name
 
 ```bash
-git switch -c add-contributor/YOUR-USERNAME
+git switch -c YOUR-NAME
 ```
 
-### 4. Add your file
+*(Example: `git switch -c rahul-sharma`)*
 
-Create `challenge/contributors/YOUR-USERNAME.md` in VS Code, paste the template above, fill it in, and save.
+### 4. Make changes in the mentioned file
 
-### 5. Stage, commit, and push
+Create `challenge/contributors/YOUR-USERNAME.md` in VS Code, paste the template above, fill in your details, and **save**.
+
+### 5. Stage, commit, and push your branch
 
 ```bash
 git status
 git add challenge/contributors/YOUR-USERNAME.md
 git commit -m "Add YOUR-USERNAME to contributors"
-git push -u origin add-contributor/YOUR-USERNAME
+git push -u origin YOUR-NAME
 ```
 
 `git status` should list **only your one file**.
 
-### 6. Open the Pull Request
+### 6. Submit a Pull Request
 
-Go to your fork on GitHub and click **Compare & pull request**. Double-check:
+Open your fork on GitHub and click **Compare & pull request**. Double-check:
 
 - **Base repository:** `INSTRUCTOR-USERNAME/github-101-workshop` (`main`)
-- **Head repository:** `YOUR-USERNAME/github-101-workshop` (`add-contributor/YOUR-USERNAME`)
+- **Head repository:** `YOUR-USERNAME/github-101-workshop` (`YOUR-NAME`)
 
-Write a short description and click **Create pull request**.
+Write a short description and click **Create pull request**. The instructor will review and **merge** it!
 
 ---
 
 ## Option B: Browser only (backup if Git isn't working)
 
 1. Click **Fork** on the instructor's repository.
-2. On your fork, open the branch dropdown, type `add-contributor/YOUR-USERNAME`, and create the branch.
-3. Navigate to `challenge/contributors/` and click **Add file → Create new file**.
-4. Name the file `YOUR-USERNAME.md`, paste the filled template, and commit to your branch.
+2. On your fork, click the branch dropdown, type `YOUR-NAME`, and create the branch.
+3. Open `challenge/contributors/` and click **Add file → Create new file**.
+4. Name the file `YOUR-USERNAME.md`, paste the filled template, and commit to your `YOUR-NAME` branch.
 5. Click **Contribute → Open pull request**.
 
 ---
 
 ## If changes are requested
 
-Edit the **same file** on the **same branch**, commit, and push. Your pull request updates automatically — do not open a new PR.
+Edit the **same file** on the **same branch** (`YOUR-NAME`), commit, and push. Your Pull Request updates automatically—do not open a new PR.

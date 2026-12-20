@@ -6,13 +6,15 @@ The instructor generates this table from the files in `contributors/`. **Student
 
 Example entry:
 
-| Name | Year | Domain | GitHub |
-|---|---|---|---|
-| Example Student | 2nd Year | AI/ML | `@example` |
+| Name            | Year     | Domain | GitHub     |
+| --------------- | -------- | ------ | ---------- |
+| Example Student | 2nd Year | AI/ML  | `@example` |
 
 ## Our contributors
 
 <!-- contributors:start -->
+
 | Name | Year | Domain | GitHub |
-|---|---|---|---|
+|Jeevan George|4th year|CSE|@jeevanjoseph03|
+
 <!-- contributors:end -->
